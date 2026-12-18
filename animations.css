@@ -1,0 +1,78 @@
+
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drift-bg {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-1.2%, -1%, 0) scale(1.03); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 0.85; }
+}
+
+@keyframes tulip-sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50%      { transform: rotate(1.6deg); }
+}
+
+@keyframes blink-cursor {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+
+.paper-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--color-bg-paper, #faf7f0);
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(169, 130, 76, 0.06), transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(169, 130, 76, 0.05), transparent 50%),
+    repeating-linear-gradient(0deg, rgba(51, 43, 34, 0.015) 0px, transparent 1px, transparent 2px),
+    repeating-linear-gradient(90deg, rgba(51, 43, 34, 0.012) 0px, transparent 1px, transparent 2px);
+  animation: drift-bg 40s ease-in-out infinite;
+  will-change: transform;
+}
+
+.light-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    rgba(216, 195, 156, 0.35),
+    transparent 60%
+  );
+  animation: glow-pulse 10s ease-in-out infinite;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-bg,
+  .light-glow,
+  .tulip {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}

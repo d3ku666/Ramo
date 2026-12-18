@@ -1,0 +1,275 @@
+
+
+:root {
+  --color-bg-paper: #faf7f0;
+  --color-paper-card: #fffdf8;
+  --color-ink: #332b22;
+  --color-ink-soft: #6e6252;
+  --color-gold: #a9824c;
+  --color-gold-light: #d8c39c;
+  --color-line: #e4dac5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+.carta-body {
+  margin: 0;
+  min-height: 100svh;
+  color: var(--color-ink);
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  -webkit-font-smoothing: antialiased;
+  opacity: 0;
+  animation: fade-in 1.6s ease forwards;
+  overflow-x: hidden;
+}
+
+#particles-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.letter-stage {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 20px 96px;
+}
+
+
+.letter-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 56px);
+  width: 100%;
+}
+
+
+.tulip-decor {
+  display: none;
+  flex: 0 0 auto;
+  align-items: flex-end;
+  opacity: 0;
+  animation: rise-in 1.6s ease-out 0.85s forwards;
+}
+
+.tulip-left { gap: 0; }
+.tulip-right { animation-delay: 1.05s; }
+
+.tulip {
+  width: 46px;
+  height: auto;
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--color-gold);
+  transform-origin: bottom center;
+}
+
+.tulip--back {
+  width: 32px;
+  opacity: 0.4;
+  margin-right: -10px;
+  margin-bottom: 14px;
+  animation: tulip-sway 9s ease-in-out infinite;
+}
+
+.tulip--front {
+  opacity: 0.7;
+  animation: tulip-sway 7.5s ease-in-out infinite 0.4s;
+}
+
+.tulip--solo {
+  width: 40px;
+  opacity: 0.6;
+  animation: tulip-sway 8.5s ease-in-out infinite 0.2s;
+}
+
+@media (min-width: 980px) {
+  .tulip-decor {
+    display: flex;
+  }
+}
+
+
+.letter-sheet {
+  position: relative;
+  width: min(92vw, 620px);
+  min-height: 320px;
+  background: var(--color-paper-card);
+  padding: clamp(32px, 6vw, 72px) clamp(24px, 6vw, 64px);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgba(51, 43, 34, 0.04),
+    0 18px 50px rgba(51, 43, 34, 0.12),
+    0 3px 10px rgba(51, 43, 34, 0.06);
+  opacity: 0;
+  animation: rise-in 1.4s ease-out 0.5s forwards;
+}
+
+
+.letter-sheet::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 33%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(51, 43, 34, 0.06), transparent);
+}
+
+.letter-heading {
+  margin: 0 0 28px;
+  font-family: "Parisienne", "Cormorant Garamond", cursive;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  color: var(--color-gold);
+  text-align: left;
+}
+
+.letter-body {
+  font-size: clamp(1.05rem, 2.1vw, 1.25rem);
+  line-height: 1.95;
+  color: var(--color-ink);
+  letter-spacing: 0.01em;
+  text-align: left;
+}
+
+.letter-body p {
+  margin: 0 0 1.3em;
+}
+
+.letter-body .signature {
+  margin-top: 1.6em;
+  font-family: "Parisienne", "Cormorant Garamond", cursive;
+  font-size: 1.6em;
+  color: var(--color-gold);
+}
+
+.letter-cursor {
+  display: inline-block;
+  width: 1px;
+  height: 1.1em;
+  background: var(--color-ink-soft);
+  vertical-align: text-bottom;
+  margin-left: 2px;
+  animation: blink-cursor 1s steps(1) infinite;
+}
+
+.letter-cursor.hidden {
+  display: none;
+}
+
+.letter-hint {
+  margin-top: 18px;
+  font-size: 0.85rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-soft);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.letter-hint.visible {
+  opacity: 0.7;
+}
+
+
+.letter-end {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: 56px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 1.4s ease, transform 1.4s ease;
+}
+
+.letter-end.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.end-message {
+  font-style: italic;
+  color: var(--color-ink-soft);
+  font-size: 1.1rem;
+  margin: 0 0 22px;
+}
+
+.restart-btn {
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--color-gold);
+  color: var(--color-ink);
+  padding: 11px 34px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+.restart-btn:hover,
+.restart-btn:focus-visible {
+  background: var(--color-gold);
+  color: #fff8ec;
+}
+
+
+.music-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 253, 248, 0.75);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--color-line);
+  color: var(--color-ink-soft);
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  transition: color 0.4s ease, border-color 0.4s ease;
+}
+
+.music-toggle:hover,
+.music-toggle:focus-visible {
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.music-toggle .music-icon {
+  font-size: 0.95em;
+  filter: grayscale(0.4);
+}
+
+.music-toggle[aria-pressed="true"] .music-icon {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@media (max-width: 480px) {
+  .music-toggle .music-label { display: none; }
+  .music-toggle { padding: 10px; }
+}
